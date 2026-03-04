@@ -36,8 +36,11 @@ const classificationConfig = {
 
 export default function SentimentCard({ sentiment }: SentimentCardProps) {
   const [barWidth, setBarWidth] = useState(0);
- const config = classificationConfig[sentiment?.classification?.toLowerCase()] ||
-  classificationConfig["mixed"];
+ const key =
+  (sentiment?.classification?.toLowerCase() as keyof typeof classificationConfig) ||
+  "mixed";
+
+const config = classificationConfig[key];
 
   // Animate bar on mount
   useEffect(() => {
